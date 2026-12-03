@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+/uploads/*
+!/uploads/.htaccess
+*.log
+*.tmp
+*.bak
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.dump
+*.sql.gz
+/database/backups/

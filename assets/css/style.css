@@ -1,0 +1,1293 @@
+
+/* =========================================
+   01. Global design variables
+========================================= */
+
+:root {
+    --primary: #142c46;
+    --primary-dark: #0b1c30;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --background: #f4f6f9;
+    --surface: #ffffff;
+    --text: #172b42;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #dc2626;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(20, 44, 70, 0.05);
+}
+
+/* =========================================
+   02. Reset and base styles
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   03. Website header
+========================================= */
+
+.site-header {
+    background: var(--primary-dark);
+    color: #ffffff;
+    border-bottom: 3px solid var(--accent);
+}
+
+.header-container {
+    max-width: 1440px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand-accent {
+    color: var(--accent);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-nav a {
+    color: #b7c4d4;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #ffffff;
+}
+
+.admin-link {
+    padding: 9px 17px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.admin-link:hover {
+    background: #243b55;
+}
+
+/* =========================================
+   04. Main page layout
+========================================= */
+
+.page-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 40px 60px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.page-heading h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.7px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.configurator-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 26px;
+}
+
+.preview-column,
+.options-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 20px;
+}
+
+/* =========================================
+   05. Shared panel styles
+========================================= */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2,
+.section-heading h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.4;
+}
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #ecfdf3;
+    color: var(--success);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.live-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* =========================================
+   06. Interactive banner preview
+========================================= */
+
+.preview-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 50px 45px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    background-image:
+        linear-gradient(#e2e8f0 1px, transparent 1px),
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.banner-preview {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 2 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 3px;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #0b1c30 0%,
+        #173c60 65%,
+        #f97316 65%,
+        #ea580c 100%
+    );
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.22);
+    transition: width 0.25s ease, height 0.25s ease;
+}
+
+.banner-preview::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    border: 1px dashed rgba(255, 255, 255, 0.45);
+    pointer-events: none;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+}
+
+.preview-small-text {
+    font-size: clamp(7px, 1vw, 11px);
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.banner-content strong {
+    font-size: clamp(16px, 3vw, 38px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin: 7px 0;
+}
+
+.preview-subtitle {
+    font-size: clamp(7px, 1vw, 11px);
+    letter-spacing: 2px;
+}
+
+#artworkPreview {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+    z-index: 2;
+}
+
+.banner-dimension-width,
+.banner-dimension-height {
+    position: absolute;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 12px;
+    z-index: 3;
+}
+
+.banner-dimension-width {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.banner-dimension-height {
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.preview-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 13px 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.preview-details span {
+    color: var(--muted);
+}
+
+.preview-details strong {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.helper-text {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* =========================================
+   07. Product benefits
+========================================= */
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.benefit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 14px;
+}
+
+.benefit-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #fff1e7;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.benefit-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   08. Configuration section headings
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #fff1e7;
+    color: #c2410c;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* =========================================
+   09. Form controls
+========================================= */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.dimensions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dimensions-grid .field {
+    margin-bottom: 0;
+}
+
+.size-info {
+    margin-top: 15px;
+    padding: 11px 13px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* =========================================
+   10. Dynamic material selection
+========================================= */
+
+.material-options,
+.finishing-options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.material-option,
+.finishing-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.material-option:hover,
+.finishing-option:hover {
+    border-color: var(--accent);
+}
+
+.material-option.selected,
+.finishing-option.selected,
+.material-option:has(input:checked),
+.finishing-option:has(input:checked) {
+    border-color: var(--accent);
+    background: #fffaf5;
+}
+
+.material-option input,
+.finishing-option input {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.option-name {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.option-description {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.option-price {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c2410c;
+    text-align: right;
+}
+
+/* =========================================
+   11. Artwork upload
+========================================= */
+
+.upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 190px;
+    padding: 25px 15px;
+    margin-bottom: 20px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--accent);
+    background: #fff7ed;
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #fff1e7;
+    color: #c2410c;
+    border-radius: 12px;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.upload-zone strong {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.upload-zone span:not(.upload-icon) {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.upload-zone small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 17px;
+    background: #ecfdf3;
+    color: var(--success);
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+}
+
+.file-info span {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+.file-info button {
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   12. Quantity controls
+========================================= */
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    width: 155px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.quantity-control button {
+    flex-shrink: 0;
+    width: 42px;
+    height: 43px;
+    border: none;
+    background: #f1f5f9;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.quantity-control button:hover {
+    background: #e2e8f0;
+}
+
+.quantity-control input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 5px;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.quantity-control input::-webkit-inner-spin-button,
+.quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* =========================================
+   13. Live pricing summary
+========================================= */
+
+.pricing-panel {
+    border-top: 4px solid var(--accent);
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+
+.price-row span {
+    color: var(--muted);
+}
+
+.price-row strong {
+    color: var(--primary);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 0;
+    margin-top: 8px;
+}
+
+.total-row span {
+    display: block;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.total-row small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.total-row strong {
+    color: var(--primary);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.primary-button {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.primary-button:disabled {
+    background: #cbd5e1;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+.secure-note {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+/* =========================================
+   14. Validation and feedback messages
+========================================= */
+
+.form-message {
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.form-message.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.form-message.success {
+    background: #ecfdf3;
+    color: var(--success);
+    border: 1px solid #bbf7d0;
+}
+
+.form-message.info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+button:focus-visible,
+a:focus-visible,
+.upload-zone:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   15. Website footer
+========================================= */
+
+.site-footer {
+    background: var(--primary-dark);
+    color: #94a3b8;
+    border-top: 3px solid var(--accent);
+}
+
+.footer-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+}
+
+.footer-container strong {
+    color: #ffffff;
+    font-size: 19px;
+}
+
+/* =========================================
+   16. Tablet responsive layout
+========================================= */
+
+@media (max-width: 1024px) {
+    .header-container,
+    .page-container,
+    .footer-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .configurator-grid {
+        gap: 18px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .preview-stage {
+        min-height: 290px;
+        padding: 40px 30px;
+    }
+
+    .main-nav {
+        gap: 16px;
+    }
+}
+
+/* =========================================
+   17. Mobile responsive layout
+========================================= */
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-top: 12px;
+        border-top: 1px solid #334155;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .admin-link {
+        font-size: 12px;
+    }
+
+    .page-container {
+        padding: 22px 16px 40px;
+    }
+
+    .configurator-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-heading {
+        margin-bottom: 24px;
+    }
+
+    .page-heading h1 {
+        letter-spacing: -1px;
+    }
+
+    .preview-stage {
+        min-height: 300px;
+    }
+
+    .banner-content strong {
+        font-size: clamp(18px, 6vw, 34px);
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   18. Small mobile screens
+========================================= */
+
+@media (max-width: 420px) {
+    .panel {
+        padding: 16px;
+    }
+
+    .preview-stage {
+        min-height: 230px;
+        padding: 35px 25px;
+    }
+
+    .benefits-grid {
+        gap: 7px;
+    }
+
+    .benefit-card {
+        padding: 12px 8px;
+    }
+
+    .benefit-card h3 {
+        font-size: 11px;
+    }
+
+    .benefit-card p {
+        font-size: 10px;
+    }
+
+    .material-option,
+    .finishing-option {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .option-price {
+        font-size: 11px;
+    }
+
+    .panel-heading h2,
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .total-row strong {
+        font-size: 25px;
+    }
+}
+
+/* Respect reduced-motion accessibility preferences. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   19. Improved configurator layout
+========================================= */
+
+.configurator-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 28px;
+}
+
+.preview-column {
+    align-self: start;
+}
+
+.preview-panel {
+    padding: 22px;
+}
+
+.preview-stage {
+    min-height: 300px;
+    padding: 35px 40px;
+}
+
+.preview-details {
+    margin-top: 14px;
+    padding: 10px 14px;
+}
+
+#materials,
+#artwork,
+#orderSummary {
+    scroll-margin-top: 24px;
+}
+
+
+/* =========================================
+   20. Compact live pricing panel
+========================================= */
+
+.live-price-panel {
+    position: relative;
+    border-top: 3px solid var(--accent);
+    padding: 22px;
+}
+
+.live-price-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.live-price-label {
+    display: block;
+    color: #c2410c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.live-price-heading h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.live-price-amount {
+    margin-top: 8px;
+    margin-bottom: 16px;
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.live-price-breakdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.live-price-breakdown > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.live-price-breakdown span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.live-price-breakdown strong {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.live-price-note {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.review-order-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 11px 15px;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.review-order-link:hover {
+    background: #ffedd5;
+}
+
+
+/* =========================================
+   21. Sticky desktop preview
+========================================= */
+
+@media (min-width: 1025px) and (min-height: 800px) {
+
+    .preview-column {
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+
+    .preview-column > * {
+        flex-shrink: 0;
+    }
+
+    .preview-column .benefits-grid {
+        display: none;
+    }
+
+}
+
+
+/* =========================================
+   22. Improved tablet and mobile layout
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .configurator-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .preview-stage {
+        min-height: 280px;
+        padding: 35px 30px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .configurator-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .preview-column {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .preview-panel,
+    .live-price-panel {
+        padding: 18px;
+    }
+
+    .preview-stage {
+        min-height: 270px;
+    }
+
+    .preview-column .benefits-grid {
+        display: none;
+    }
+
+    .live-price-amount {
+        font-size: 34px;
+    }
+
+    .option-price {
+        max-width: 38%;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .preview-stage {
+        min-height: 220px;
+        padding: 35px 25px;
+    }
+
+    .live-price-heading {
+        flex-wrap: wrap;
+    }
+
+    .live-price-breakdown > div {
+        padding: 10px;
+    }
+
+    .total-row {
+        flex-wrap: wrap;
+    }
+
+    .total-row strong {
+        overflow-wrap: anywhere;
+    }
+
+    .upload-zone {
+        min-height: 160px;
+    }
+
+}
